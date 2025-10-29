@@ -1,0 +1,72 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Deep Learning Essentials",
+    "section": "",
+    "text": "Preface\nThis book consists of some essential of deep learning. Most of the content are mainly collected and scribed in CommE5052: Deep Learning for Computer Vision by Prof. Yu-Chiang Wang. Thanks for his excellent teaching!\nAs for my writing, I shall try to use English. But I am a lazy man, so I may use some chinese to illustate the core insight.\n这是关于 deep learning 的一些 notes 。大部分都来源于 國立臺灣大學王鈺強教授 于113-1 (2024 Fall) 所开设的 深度學習於電腦視覺 课程。感谢他精彩的授课！\n在我写作的时候，我会尽可能使用英文。但因为我很懒，我有的时候也会使用一些中文来表达核心的含义。\n這是有關 deep learning 的一些筆記。大部分的知識都源於國立臺灣大學王鈺強教授於 113-1 學期所開設的深度學習於電腦視覺課程。感謝教授的授課！",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "intro.html",
+    "href": "intro.html",
+    "title": "1  Introduction",
+    "section": "",
+    "text": "This book consists of some essential of deep learning. Most of the content are mainly collected and scribed in CommE5052: Deep Learning for Computer Vision by Prof. Yu-Chiang Wang. Thanks for his excellent teaching!\nAs for my writing, I shall try to use English. But I am a lazy man, so I may use some chinese to illustate the core insight.\n这是关于 deep learning 的一些 notes 。大部分都来源于 國立臺灣大學王鈺強教授 于113-1 (2024 Fall) 所开设的 深度學習於電腦視覺 课程。感谢他精彩的授课！\n在我写作的时候，我会尽可能使用英文。但因为我很懒，我有的时候也会使用一些中文来表达核心的含义。\n這是有關 deep learning 的一些筆記。大部分的知識都源於國立臺灣大學王鈺強教授於 113-1 學期所開設的深度學習於電腦視覺課程。感謝教授的授課！",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "summary.html",
+    "href": "summary.html",
+    "title": "3  Summary",
+    "section": "",
+    "text": "In summary, this book has no content whatsoever.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Summary</span>"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "References",
+    "section": "",
+    "text": "Knuth, Donald E. 1984. “Literate Programming.” Comput.\nJ. 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.",
+    "crumbs": [
+      "References"
+    ]
+  },
+  {
+    "objectID": "rnn_intro.html",
+    "href": "rnn_intro.html",
+    "title": "3  Recurrent Neural Network",
+    "section": "",
+    "text": "3.1 How to Model Sequencial Data?\nNow we shall consider another type of task, the input of the task may be a sequence, and the output of the task may be another sequence. We want the model learn how to predict the sequence.\nOne thought is that we may be able to model the sequencial data by CNN , but we need to do this in 3D settings.\nHowever, 3D convolution is really bad in computational cost. Recall that CNN has several kernels, and each kernel need to do a large amount of dot matrix product. So it is not a good idea.\nMoreover, CNN only focuses on local pattern, it may not able to focus on the global pattern, which are really useful in a lot of tasks.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Recurrent Neural Network</span>"
+    ]
+  },
+  {
+    "objectID": "rnn_intro.html#how-to-model-sequencial-data",
+    "href": "rnn_intro.html#how-to-model-sequencial-data",
+    "title": "3  Recurrent Neural Network",
+    "section": "",
+    "text": "3D CNN Architecture",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Recurrent Neural Network</span>"
+    ]
+  },
+  {
+    "objectID": "rnn_intro.html#recurrent-neural-networks",
+    "href": "rnn_intro.html#recurrent-neural-networks",
+    "title": "3  Recurrent Neural Network",
+    "section": "3.2 Recurrent Neural Networks",
+    "text": "3.2 Recurrent Neural Networks\nWe want:\n\nWe can share one set of parameter. i.e., we want to keep the number of parameter fixed rather than varying.\nThe model can allow sequencial data with varying lengths, so that we do not adjust the network architecture again and again.\nThe model must capture and preserve information which has been extracted or processed.\n\n\nMLP can not support varying lengths.\n\n\n\n\nThe Big Picture of RNN\n\n\n\n3.2.1 Recurrence Formula\nFor the RNN , one same function and parameters will be used at every timestamp \\(t\\) . We firstly define the input and output.\nIn one timestamp \\(t\\),\n\nThe input is \\(\\mathbf{x}_t\\).\nThe output hidden layer is defined as \\(\\mathbf{h}_{t - 1}\\).\nThe output result is \\(\\mathbf{y}_t\\).\n\nSo the function can be written as, \\[\nh_t, y_t = f_W(h_{t - 1}, x_t)\n\\] Where,\n\nThe parameter \\(W\\) is learnable.\nNotice that we will also input the hidden state at time \\(t - 1\\).\n\nAs for the calculation of hidden state, we use two modules. One is \\(W_{hh}\\), this module can process the hidden state part. Another module is \\(W_{xh}\\), which can process the input at time \\(t\\) part. Moreover, we will add the non-linear function here. So we can write the detailed formula, \\[\nh_t = \\tanh (W_{hh}h_{t - 1} + W_{xh}x_t)\n\\]\n\\[\ny_t = W_{hy} h_t\n\\]\nThe \\(W_{hy}\\) is the transform between hidden state space to output space.\n\n\n\nRNN Formula",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Recurrent Neural Network</span>"
+    ]
+  }
+]
